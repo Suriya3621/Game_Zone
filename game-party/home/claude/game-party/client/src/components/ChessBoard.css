@@ -1,0 +1,83 @@
+.chess-board-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.chess-board {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  grid-template-rows: repeat(8, 1fr);
+  border-radius: 4px;
+  overflow: hidden;
+  width: min(480px, 90vw);
+  height: min(480px, 90vw);
+}
+
+.chess-square {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: filter 0.15s;
+  user-select: none;
+}
+.chess-square:hover { filter: brightness(1.1); }
+.chess-square.in-check { animation: checkPulse 0.6s ease-in-out; }
+@keyframes checkPulse {
+  0%, 100% { filter: brightness(1); }
+  50% { filter: brightness(1.3) drop-shadow(0 0 8px #ff4444); }
+}
+
+.chess-piece {
+  font-size: clamp(28px, 5.5vw, 44px);
+  line-height: 1;
+  transition: transform 0.15s;
+  z-index: 2;
+}
+.chess-piece.own-piece { cursor: grab; }
+.chess-piece.own-piece:hover { transform: scale(1.1); }
+
+.piece-arrive .chess-piece { animation: arriveAnim 0.25s ease-out; }
+@keyframes arriveAnim {
+  from { transform: scale(1.3); }
+  to { transform: scale(1); }
+}
+
+.legal-dot {
+  width: 30%;
+  height: 30%;
+  border-radius: 50%;
+  opacity: 0.6;
+  z-index: 1;
+}
+.legal-capture {
+  position: absolute;
+  inset: 0;
+  border: 4px solid;
+  border-radius: 2px;
+  opacity: 0.5;
+  z-index: 1;
+}
+
+.rank-label {
+  position: absolute;
+  top: 2px;
+  left: 3px;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+  z-index: 3;
+  pointer-events: none;
+}
+.file-label {
+  position: absolute;
+  bottom: 2px;
+  right: 3px;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+  z-index: 3;
+  pointer-events: none;
+}
