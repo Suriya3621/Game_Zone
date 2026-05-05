@@ -20,6 +20,8 @@ export default function ChessBoard({ fen, playerColor, onMove, lastMove, inCheck
 
   useEffect(() => {
     try { chess.load(fen); } catch(e) {}
+    setSelected(null);
+    setLegalMoves([]);
   }, [fen, chess]);
 
   const getSquareKey = (col, row) => `${FILES[col]}${RANKS[row]}`;

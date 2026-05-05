@@ -26,5 +26,5 @@
     "production": [">0.2%", "not dead", "not op_mini all"],
     "development": ["last 1 chrome version", "last 1 firefox version", "last 1 safari version"]
   },
-  "proxy": "http://localhost:3001"
+  "proxy": "https://didactic-adventure-7vwwvw4gxqjfr7pj-3001.app.github.dev"
 }

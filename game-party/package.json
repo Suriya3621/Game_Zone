@@ -1,7 +1,7 @@
 {
-  "name": "game-party",
+  "name": "game-zone",
   "version": "1.0.0",
-  "description": "Chess Multiplayer - Game Party",
+  "description": "Game Zone multiplayer board game hub",
   "scripts": {
     "install:server": "cd server && npm install",
     "install:client": "cd client && npm install",

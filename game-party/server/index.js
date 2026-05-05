@@ -285,5 +285,5 @@ app.get('/health', (req, res) => res.json({ status: 'ok', rooms: Object.keys(roo
 
 const PORT = process.env.PORT || 3001;
 server.listen(PORT, () => {
-  console.log(`🚀 Game Party server running on port ${PORT}`);
+  console.log(`🚀 Game Zone server running on port ${PORT}`);
 });

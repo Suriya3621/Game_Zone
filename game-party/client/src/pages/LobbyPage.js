@@ -3,15 +3,45 @@ import { useTheme, themes } from '../context/ThemeContext';
 import { useSocket } from '../context/SocketContext';
 import './LobbyPage.css';
 
+const getCookie = (name) => {
+  const match = document.cookie.match(new RegExp('(^| )' + name + '=([^;]+)'));
+  return match ? decodeURIComponent(match[2]) : '';
+};
+
+const setCookie = (name, value, days = 365) => {
+  const expires = new Date(Date.now() + days * 864e5).toUTCString();
+  document.cookie = `${name}=${encodeURIComponent(value)}; expires=${expires}; path=/`;
+};
+
+const GAME_OPTIONS = [
+  { key: 'chess', label: 'Chess', emoji: '♟️', description: 'Classic 1v1 realtime chess.', ready: true },
+  { key: 'carrom', label: 'Carrom', emoji: '🎯', description: '2v2 and 4v4 fast action carrom battles.', ready: false },
+  { key: 'checkers', label: 'Checkers', emoji: '⛅', description: 'Strategic checkers tactical duels.', ready: false },
+  { key: 'bike-rider', label: 'Bike Rider', emoji: '🏍️', description: 'High-speed bike racer arena.', ready: false },
+  { key: 'car-riders', label: 'Car Riders', emoji: '🚗', description: 'Street racing for teams.', ready: false },
+];
+
 export default function LobbyPage({ onGameStart }) {
   const { theme, currentTheme, setCurrentTheme } = useTheme();
   const { socket } = useSocket();
   const [playerName, setPlayerName] = useState('');
   const [roomCode, setRoomCode] = useState('');
+  const [selectedGame, setSelectedGame] = useState('chess');
   const [mode, setMode] = useState('home'); // 'home' | 'create' | 'join'
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
   const [waitingRoom, setWaitingRoom] = useState(null);
+
+  useEffect(() => {
+    const savedName = getCookie('playerName');
+    if (savedName) setPlayerName(savedName);
+  }, []);
+
+  useEffect(() => {
+    if (playerName.trim()) {
+      setCookie('playerName', playerName.trim());
+    }
+  }, [playerName]);
 
   useEffect(() => {
     if (!socket) return;
@@ -44,17 +74,25 @@ export default function LobbyPage({ onGameStart }) {
 
   const handleCreate = () => {
     if (!playerName.trim()) { setError('Enter your name!'); return; }
+    if (selectedGame !== 'chess') {
+      setError('That game is coming soon. Chess is ready to play today!');
+      return;
+    }
     setError('');
     setLoading(true);
-    socket.emit('create_room', { playerName: playerName.trim(), theme: currentTheme });
+    socket.emit('create_room', { playerName: playerName.trim(), theme: currentTheme, gameType: selectedGame });
   };
 
   const handleJoin = () => {
     if (!playerName.trim()) { setError('Enter your name!'); return; }
     if (!roomCode.trim()) { setError('Enter room code!'); return; }
+    if (selectedGame !== 'chess') {
+      setError('That game is coming soon. Join or create Chess for now.');
+      return;
+    }
     setError('');
     setLoading(true);
-    socket.emit('join_room', { roomCode: roomCode.trim().toUpperCase(), playerName: playerName.trim() });
+    socket.emit('join_room', { roomCode: roomCode.trim().toUpperCase(), playerName: playerName.trim(), gameType: selectedGame });
   };
 
   const s = {
@@ -88,8 +126,8 @@ export default function LobbyPage({ onGameStart }) {
         {/* Header */}
         <div className="lobby-header">
           <div className="logo-badge">♟</div>
-          <h1 className="logo-title">Game<span>Party</span></h1>
-          <p className="logo-sub">Chess Multiplayer Experience</p>
+          <h1 className="logo-title">Game <span>Zone</span></h1>
+          <p className="logo-sub">Multiplayer games, live rooms, and future arenas.</p>
         </div>
 
         {/* Theme Picker */}
@@ -130,6 +168,24 @@ export default function LobbyPage({ onGameStart }) {
                       onKeyDown={e => e.key === 'Enter' && setMode('create')}
                     />
                   </div>
+                  <div className="game-selector">
+                    <span className="selector-label">Choose your game</span>
+                    <div className="game-grid">
+                      {GAME_OPTIONS.map((option) => (
+                        <button
+                          key={option.key}
+                          className={`game-card ${selectedGame === option.key ? 'active' : ''} ${option.ready ? '' : 'soon'}`}
+                          onClick={() => setSelectedGame(option.key)}
+                          type="button"
+                        >
+                          <span className="game-emoji">{option.emoji}</span>
+                          <span className="game-name">{option.label}</span>
+                          <span className="game-meta">{option.ready ? 'Ready' : 'Soon'}</span>
+                          <span className="game-desc">{option.description}</span>
+                        </button>
+                      ))}
+                    </div>
+                  </div>
                   {error && <div className="error-msg">⚠️ {error}</div>}
                   <div className="btn-row">
                     <button className="btn-primary" onClick={() => { if (!playerName.trim()) { setError('Enter your name!'); return; } setError(''); setMode('create'); }}>
@@ -139,6 +195,9 @@ export default function LobbyPage({ onGameStart }) {
                       ⟶ Join Room
                     </button>
                   </div>
+                  {selectedGame !== 'chess' && (
+                    <p className="soon-note">Selected game is coming soon — Chess is available now.</p>
+                  )}
                 </div>
               )}
 
@@ -205,7 +264,7 @@ export default function LobbyPage({ onGameStart }) {
         </div>
 
         <div className="lobby-footer">
-          <span>♟ Game Party</span>
+          <span>♟ Game Zone</span>
           <span>•</span>
           <span>Real-time Chess</span>
           <span>•</span>

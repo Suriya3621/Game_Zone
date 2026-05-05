@@ -1,4 +1,4 @@
-# ♟ Game Party — Chess Multiplayer
+# ♟ Game Zone — Chess Multiplayer
 
 A real-time multiplayer chess game with stunning themes, built with the MERN stack and Socket.IO.
 
@@ -56,7 +56,7 @@ npm start
 ## 🏗️ Architecture
 
 ```
-game-party/
+game-zone/
 ├── server/          # Express + Socket.IO backend
 │   └── index.js     # Game logic, room management, socket events
 └── client/          # React frontend

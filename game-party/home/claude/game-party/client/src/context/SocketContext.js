@@ -8,7 +8,7 @@ export function SocketProvider({ children }) {
   const [connected, setConnected] = useState(false);
 
   useEffect(() => {
-    const socket = io('http://localhost:3001', {
+    const socket = io('https://didactic-adventure-7vwwvw4gxqjfr7pj-3001.app.github.dev', {
       transports: ['websocket', 'polling'],
     });
     socketRef.current = socket;

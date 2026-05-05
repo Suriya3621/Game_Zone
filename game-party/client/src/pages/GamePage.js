@@ -195,7 +195,7 @@ export default function GamePage({ gameData, onLeave }) {
             ← Leave
           </button>
           <div className="header-logo" style={{ color: theme.accent, fontFamily: theme.font }}>
-            ♟ Game Party
+            ♟ Game Zone
           </div>
         </div>
         <div className="room-badge" style={{ background: theme.cardBg, border: `1px solid ${theme.cardBorder}`, color: theme.text }}>
@@ -222,7 +222,7 @@ export default function GamePage({ gameData, onLeave }) {
             <div className="player-info">
               <span className="player-name" style={{ color: theme.text, fontFamily: theme.font }}>{opponent}</span>
               <span className="player-color" style={{ color: theme.subtext }}>
-                {playerColor === 'w' ? '♟ Black' : '♔ White'}
+                {playerColor === 'w' ? '♔ White' : '♟ Black'}
               </span>
             </div>
             <div className="captured-pieces" style={{ color: theme.subtext }}>
@@ -237,6 +237,7 @@ export default function GamePage({ gameData, onLeave }) {
         {/* Board */}
         <div className="board-section">
           <ChessBoard
+            key={fen}
             fen={fen}
             playerColor={playerColor}
             onMove={handleMove}
